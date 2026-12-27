@@ -16,6 +16,10 @@
 
 namespace filter_wikipediacalls;
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 /**
  * Implementation of the Moodle filter API for the Wikipediacalls filter.
  * @package    filter_wikipediacalls
@@ -37,7 +41,7 @@ class text_filter extends \core_filters\text_filter {
         // Filters special tags inserts
             // get word before [WP] marker
            // replace word and marker by wikipedia link (language aware) 
-        $lang = substr(@$USER->lang, 0, 2);
+        $lang = substr($USER->lang ?? '', 0, 2);
         if ($lang == '') $lang = "fr";
 
         $defaultwikibase = str_replace('<%%LANG%%>', $lang, $config->baseurl);

@@ -18,13 +18,16 @@
  * Version details.
  *
  * @package     filter_wikipediacalls
- * @category    filter
  * @author      Valery Fremaux <valery.fremaux@gmail.com>
  * @copyright   2006 onwards Valery Fremaux (http://www.mylearningfactory.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 $plugin->version   = 2025043000;        // The current plugin version (Date: YYYYMMDDXX).
 $plugin->requires  = 2022041900;        // Requires this Moodle version.
@@ -34,4 +37,4 @@ $plugin->maturity = MATURITY_STABLE;
 $plugin->supported = [405, 405];
 
 // Non moodle attributes.
-$plugin->codeincrement = '4.5.0000';
+$plugin->codeincrement = '4.5.0001';
