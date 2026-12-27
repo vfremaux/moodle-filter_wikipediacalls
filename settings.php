@@ -21,6 +21,12 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
+defined('MOODLE_INTERNAL') || die();
+
 $lang = substr($CFG->lang, 0, 2);
 
 // this will give same access to original multilang setting as we share it
