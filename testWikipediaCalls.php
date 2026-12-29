@@ -15,7 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * @package    filter
+ * TestWikipediaCalls of the filter_wikipediacalls plugin.
+ *
+ * @package    filter_wikipediacalls
  * @subpackage wikipediacalls
  * @copyright  2006 Valery Fremaux (valery.fremaux@gmail.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -29,13 +31,13 @@ require('../../config.php');
 
 $wikiblockid = required_param('wikiblockid', PARAM_INT);
 $id = required_param('id', PARAM_INT);
-$url = new moodle_url('/filter/wikipediacalls/testWikipediaCalls.php', array('id' => $id, 'wikiblockid' => $wikiblockid));
+$url = new moodle_url('/filter/wikipediacalls/testWikipediaCalls.php', ['id' => $id, 'wikiblockid' => $wikiblockid]);
 $PAGE->set_url($url);
 
 // Security.
 require_login();
 
-// Script parameters
+// Script parameters.
 $wikikeys = $_SESSION['wikipediakeys'][$wikiblockid];
 
 $PAGE->set_pagelayout('popup');
@@ -51,31 +53,33 @@ echo $OUTPUT->header();
 
 echo $OUTPUT->heading(get_string('wikipediakeyscheck', 'filter_wikipediacalls'));
 
-$jsarray = array();
+$jsarray = [];
 
-if (count($wikikeys) == 0){
+if (count($wikikeys) == 0) {
     $OUTPUT->notification(get_string('nokeytocheck', 'filter_wikipediacalls'));
 } else {
     $table = new html_table();
-    $table->head = array('', '');
+    $table->head = ['', ''];
     $table->width = '90%';
-    $table->size = array('40%', '60%');
-    foreach(array_keys($wikikeys) as $k) {
-        $link = $wikikeys[$k].' - <a href="'.$wikikeys[$k].'" target="_blank" title="'.get_string('seewppage', 'filter_wikipediacalls').'">'.$OUTPUT->pix_icon('t/hide').'</a>';
-        $state = '<span id="span_'.$k.'" class="wikipediacalls-UNCHECKED">'.get_string('uncheckedstatus', 'filter_wikipediacalls').'</span>';
-        $table->data[] = array($link, $state);
-        $jsarray[] = " '$k'";  
+    $table->size = ['40%', '60%'];
+    foreach (array_keys($wikikeys) as $k) {
+        $title = get_string('seewppage', 'filter_wikipediacalls');
+        $link = $wikikeys[$k].' - <a href="'.$wikikeys[$k].'" target="_blank" title="'.$title.'">'.$OUTPUT->pix_icon('t/hide').'</a>';
+        $statusstr = get_string('uncheckedstatus', 'filter_wikipediacalls');
+        $state = '<span id="span_'.$k.'" class="wikipediacalls-UNCHECKED">'.$statusstr.'</span>';
+        $table->data[] = [$link, $state];
+        $jsarray[] = " '$k'";
     }
     echo html_writer::table($table);
 }
 
 $linklaunchstr = get_string('launchlink', 'filter_wikipediacalls');
-$messagestr = get_string('accesssettingmessage','filter_wikipediacalls');
+$messagestr = get_string('accesssettingmessage', 'filter_wikipediacalls');
 $linkclosestr = get_string('closewindow', 'filter_wikipediacalls');
 
 echo '<table width="100%"><tr><td colspan="2">';
 echo '<script type="text/javascript">';
-echo 'blockkeys = ['. implode(',', $jsarray).'];';
+echo 'blockkeys = ['.implode(',', $jsarray).'];';
 echo '</script>';
 echo "<a href=\"Javascript:launch_checks('{$CFG->wwwroot}', '{$wikiblockid}', blockkeys);\">{$linklaunchstr}</a> - ";
 echo "<a href=\"Javascript:self.close();\">{$linkclosestr}</a>";

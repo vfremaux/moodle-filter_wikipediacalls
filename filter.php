@@ -15,7 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * @package    filter
+ * Filter of the filter_wikipediacalls plugin.
+ *
+ * @package    filter_wikipediacalls
  * @subpackage wikipediacalls
  * @copyright  2006 Valery Fremaux (valery.fremaux@gmail.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -27,13 +29,8 @@ defined('MOODLE_INTERNAL') || die();
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-//////////////////////////////////////////////////////////////
-// 
-//  This filter allows making calls to wikipedia.
-//
-//////////////////////////////////////////////////////////////
+// This filter allows making calls to wikipedia.
 
-/// This is the filtering function itself.  It accepts the 
-/// courseid and the text to be filtered (in HTML form).
-
+// This is the filtering function itself.  It accepts the
+// courseid and the text to be filtered (in HTML form).
 debugging('This file is no longer required in Moodle 4.5+. Please do not include/require it.', DEBUG_DEVELOPER);

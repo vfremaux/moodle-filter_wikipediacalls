@@ -19,13 +19,26 @@ namespace filter_wikipediacalls;
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * Implementation of the Moodle filter API for the Wikipediacalls filter.
  * @package    filter_wikipediacalls
+ * @copyright  2006 Valery Fremaux (valery.fremaux@gmail.com)
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class text_filter extends \core_filters\text_filter {
 
+    /**
+     * Filter.
+     * @param string $text
+     * @param array $options
+     * @return mixed
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     * @SuppressWarnings(PHPMD.LongVariable)
+     */
     public function filter($text, array $options = []) {
         global $USER, $CFG, $PAGE, $COURSE;
         global $wikiBlockCount;
@@ -35,90 +48,87 @@ class text_filter extends \core_filters\text_filter {
 
         $config = get_config('filter_wikipediacalls');
 
-        // setting hardware default if never set before
-        if (!isset($config->baseurl)) set_config('baseurl', "http://<%%LANG%%>.wikipedia.org/wiki/", 'filter_wikipediacalls');
+        // Setting hardware default if never set before.
+        if (!isset($config->baseurl)) {
+            set_config('baseurl', "http://<%%LANG%%>.wikipedia.org/wiki/", 'filter_wikipediacalls');
+        }
 
-        // Filters special tags inserts
-            // get word before [WP] marker
-           // replace word and marker by wikipedia link (language aware) 
+        // Filters special tags inserts :
+        // Get word before [WP] marker,
+        // replace word and marker by wikipedia link (language aware).
         $lang = substr($USER->lang ?? '', 0, 2);
-        if ($lang == '') $lang = "fr";
+        if ($lang == '') {
+            $lang = "fr";
+        }
 
         $defaultwikibase = str_replace('<%%LANG%%>', $lang, $config->baseurl);
 
-        // this collects all wikipedia keys for reporting
+        // This collects all wikipedia keys for reporting.
         if ($PAGE->user_is_editing() && $config->showkeys) {
 
-             $WPKeys = array();
+             $wpkeys = [];
               preg_match_all("/(\\w+)\\[WP\\]/", $text, $matches, PREG_PATTERN_ORDER);
 
-              foreach ($matches[1] as $aMatch) {
-                    $WPKeys[urlencode($aMatch)] = $defaultwikibase . urlencode($aMatch);
-              }
+            foreach ($matches[1] as $amatch) {
+                  $wpkeys[urlencode($amatch)] = $defaultwikibase.urlencode($amatch);
+            }
 
              preg_match_all("/(\\w+)\\[WP\\|([^\\|]*)\\|([^\\]]+)\\]/", $text, $matches, PREG_PATTERN_ORDER);
-             for ($i = 0 ; $i < count($matches[1]) ; $i++) {
-                 $wikibase = str_replace("<%%LANG%%>", $matches[3][$i], $config->baseurl);
-                 if (!empty($matches[2][$i])) {
-                       $WPKeys[urlencode($matches[2][$i])] = $wikibase . str_replace('+', '_', urlencode($matches[2][$i]));
-                 } else {
-                      $WPKeys[urlencode($matches[1][$i])] = $wikibase . str_replace('+', '_', urlencode($matches[1][$i]));
-                 }
-             }
+            $matchcount = count($matches[1]);
+            for ($i = 0; $i < $matchcount; $i++) {
+                $wikibase = str_replace("<%%LANG%%>", $matches[3][$i], $config->baseurl);
+                if (!empty($matches[2][$i])) {
+                      $wpkeys[urlencode($matches[2][$i])] = $wikibase.str_replace('+', '_', urlencode($matches[2][$i]));
+                } else {
+                     $wpkeys[urlencode($matches[1][$i])] = $wikibase.str_replace('+', '_', urlencode($matches[1][$i]));
+                }
+            }
 
               preg_match_all("/(\\w+)\\[WP\\|([^|\\]]+)\\]/", $text, $matches, PREG_PATTERN_ORDER);
 
-              foreach($matches[2] as $aMatch) {
-                    $WPKeys[urlencode($aMatch)] = $defaultwikibase . str_replace('+', '_', urlencode($aMatch));
-              }
-         }
+            foreach ($matches[2] as $amatch) {
+                  $wpkeys[urlencode($amatch)] = $defaultwikibase.str_replace('+', '_', urlencode($amatch));
+            }
+        }
 
-        // this inserts any wikipedia calls
-        $text = preg_replace("/(\\w+)\\[WP\\]/", "<a href=\"{$defaultwikibase}\\1\" target=\"_blank\">\\1</a>", $text); 
-        $text = preg_replace("/(\\w+)\\[WP\\|([^\\|\\]]+)\\|([^|\\]]+)\\]/", "<a href=\"".str_replace("<%%LANG%%>", "\\3", $config->baseurl)."\\2\" target=\"_blank\">\\1</a>", $text); 
-        $text = preg_replace("/(\\w+)\\[WP\\|\\|([^|\\]]+)\\]/", "<a href=\"".str_replace("<%%LANG%%>", "\\2", $config->baseurl)."\\1\" target=\"_blank\">\\1</a>", $text); 
-        $text = preg_replace("/(\\w+)\\[WP\\|([^\\]]+)\\]/", "<a href=\"{$defaultwikibase}\\2\" target=\"_blank\">\\1</a>", $text); 
+        // This inserts any wikipedia calls.
+        $text = preg_replace("/(\\w+)\\[WP\\]/", "<a href=\"{$defaultwikibase}\\1\" target=\"_blank\">\\1</a>", $text);
+        $link = "<a href=\"".str_replace("<%%LANG%%>", "\\3", $config->baseurl)."\\2\" target=\"_blank\">\\1</a>";
+        $text = preg_replace("/(\\w+)\\[WP\\|([^\\|\\]]+)\\|([^|\\]]+)\\]/", $link, $text);
+        $link = "<a href=\"".str_replace("<%%LANG%%>", "\\2", $config->baseurl)."\\1\" target=\"_blank\">\\1</a>";
+        $text = preg_replace("/(\\w+)\\[WP\\|\\|([^|\\]]+)\\]/", $link, $text);
+        $text = preg_replace("/(\\w+)\\[WP\\|([^\\]]+)\\]/", "<a href=\"{$defaultwikibase}\\2\" target=\"_blank\">\\1</a>", $text);
         $text = preg_replace("/\\[WP\\]/", '', $text);
-    
-        // this prepare wikipedia reports and testing invocator
+
+        // This prepare wikipedia reports and testing invocator.
         if ($PAGE->user_is_editing() && $config->showkeys) {
-            if (count($WPKeys)) {
+            if (count($wpkeys)) {
                 if ($needcss) {
-                    $text = "<link rel=\"stylesheet\" type=\"text/css\" src=\"{$CFG->wwwroot}/filter/wikipedialinks/styles.css\" />\n".$text;
+                    $cssurl = "{$CFG->wwwroot}/filter/wikipedialinks/styles.css";
+                    $text = "<link rel=\"stylesheet\" type=\"text/css\" src=\"{$cssurl}\" />\n".$text;
                 }
 
-                $text = $text . '<div class="wikipediacalls-report"><br/>' . get_string('wikipediakeys', 'filter_wikipediacalls') . ' : <br>' . implode('<br>', $WPKeys);
+                $keysstr = get_string('wikipediakeys', 'filter_wikipediacalls');
+                $text = $text.'<div class="wikipediacalls-report"><br/>'.$keysstr.' : <br>'.implode('<br>', $wpkeys);
 
-                // pass all keys and call data to session for checking
+                // Pass all keys and call data to session for checking.
                 if (!isset($wikiBlockCount)) {
                     $wikiBlockCount = 0;
                 }
-                $_SESSION['wikipediakeys'][$wikiBlockCount] = $WPKeys;
-    
-                // if link code is not loaded, load link code
+                $_SESSION['wikipediakeys'][$wikiBlockCount] = $wpkeys;
+
+                // If link code is not loaded, load link code.
                 $wikipediacallslinklabelstr = get_string('wikipediacallslinklabel', 'filter_wikipediacalls');
-                // REM : no include can be used here as effective code production is delayed
-                $testCallsLink = "<p><a href=\"Javascript:wf_openCallCheckWindow('{$wikiBlockCount}', '{$COURSE->id}', '{$CFG->wwwroot}')\">$wikipediacallslinklabelstr</a></p>";
-                $text = $text . $testCallsLink.'</div>';
+                // REM : no include can be used here as effective code production is delayed.
+                $jscall = "Javascript:wf_openCallCheckWindow('{$wikiBlockCount}', '{$COURSE->id}', '{$CFG->wwwroot}')";
+                $testcallslink = "<p><a href=\"$jscall\">$wikipediacallslinklabelstr</a></p>";
+                $text = $text.$testcallslink.'</div>';
                 $wikiBlockCount++;
             }
         }
 
-        // special views for developper
-        /*
-        if (has_capability('moodle/site:config', context_system::instance())) {
-            if (preg_match("/\[MOODLE_CFG\]/", $text)) {
-                 print_r($CFG);
-            }
-            if (preg_match("/\[MOODLE_COURSE\]/", $text)) {
-                 print_r($COURSE);
-            }
-            if (preg_match("/\[MOODLE_SESSION\]/", $text)) {
-                 print_r($_SESSION);
-            }
-        }
-        */
+        // Special views for developper.
 
-        return $text;  // Look for all these words in the text
+        return $text;  // Look for all these words in the text.
     }
 }

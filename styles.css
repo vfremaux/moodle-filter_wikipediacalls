@@ -1,23 +1,23 @@
 
-.wikipediacalls-UNCHECKED{
-    background-color:#C0C0C0;
+.wikipediacalls-UNCHECKED {
+    background-color: #c0c0c0;
 }
 
-.wikipediacalls-OK{
-    background-color:#55E050;
+.wikipediacalls-OK {
+    background-color: #55e050;
 }
 
-.wikipediacalls-AMBIG{
-    background-color:#E0E050;
+.wikipediacalls-AMBIG {
+    background-color: #e0e050;
 }
 
-.wikipediacalls-NOOK{
-    background-color:#E05550;
+.wikipediacalls-NOOK {
+    background-color: #e05550;
 }
 
-.wikipediacalls-report{
-    font-size:0.8em;
-    padding:4px;
-    border:1px dashed #B0B0B0;
-    border-radius:6px;
+.wikipediacalls-report {
+    font-size: 0.8em;
+    padding: 4px;
+    border: 1px dashed #b0b0b0;
+    border-radius: 6px;
 }

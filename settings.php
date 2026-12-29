@@ -15,7 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * @package    filter
+ * Global settings of the filter_wikipediacalls plugin.
+ *
+ * @package    filter_wikipediacalls
  * @subpackage wikipediacalls
  * @copyright  2006 Valery Fremaux (valery.fremaux@gmail.com)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -29,6 +31,12 @@ defined('MOODLE_INTERNAL') || die();
 
 $lang = substr($CFG->lang, 0, 2);
 
-// this will give same access to original multilang setting as we share it
-$settings->add(new admin_setting_configcheckbox('filter_wikipediacalls/showkeys', get_string('showkeys', 'filter_wikipediacalls'), get_string( 'configshowkeys','filter_wikipediacalls' ), 0));
-$settings->add(new admin_setting_configtext('filter_wikipediacalls/baseurl', get_string('baseurl','filter_wikipediacalls' ), get_string('configbaseurl','filter_wikipediacalls'), "http://<%%LANG%%>.wikipedia.org/wiki/"));
+// This will give same access to original multilang setting as we share it.
+$key = 'filter_wikipediacalls/showkeys';
+$label = get_string('showkeys', 'filter_wikipediacalls');
+$desc = get_string('configshowkeys', 'filter_wikipediacalls');
+$settings->add(new admin_setting_configcheckbox($key, $label, $desc, 0));
+$key = 'filter_wikipediacalls/baseurl';
+$label = get_string('baseurl', 'filter_wikipediacalls');
+$desc = get_string('configbaseurl', 'filter_wikipediacalls');
+$settings->add(new admin_setting_configtext($key, $label, $desc, "http://<%%LANG%%>.wikipedia.org/wiki/"));
