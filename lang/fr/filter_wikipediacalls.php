@@ -47,5 +47,3 @@ $string['wikipediacalls_showkeys'] = 'Montrer la collecte de clefs';
 $string['wikipediacallslinklabel'] = 'Tester les clefs Wikipedia';
 $string['wikipediakeys'] = '<u>Clefs Wikipedia collectées</u>';
 $string['wikipediakeyscheck'] = 'Tests des clefs Wikipedia';
-
-

@@ -59,7 +59,7 @@ if (!empty($CFG->proxyhost) && !is_proxybypass($uri)) {
             curl_setopt($ch, CURLOPT_PROXYTYPE, CURLPROXY_SOCKS5);
         } else {
             curl_close($ch);
-            throw new moodle_exception( 'socksnotsupported', 'mnet' );
+            throw new moodle_exception('socksnotsupported', 'mnet');
         }
     }
 

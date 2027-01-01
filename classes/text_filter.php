@@ -28,7 +28,6 @@ namespace filter_wikipediacalls;
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class text_filter extends \core_filters\text_filter {
-
     /**
      * Filter.
      * @param string $text
@@ -65,7 +64,6 @@ class text_filter extends \core_filters\text_filter {
 
         // This collects all wikipedia keys for reporting.
         if ($PAGE->user_is_editing() && $config->showkeys) {
-
              $wpkeys = [];
               preg_match_all("/(\\w+)\\[WP\\]/", $text, $matches, PREG_PATTERN_ORDER);
 

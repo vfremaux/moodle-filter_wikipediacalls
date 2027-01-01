@@ -49,5 +49,3 @@ $string['wikipediacalls_showkeys'] = 'Show collected WiKi keys';
 $string['wikipediacallslinklabel'] = 'Test Wikipedia keys';
 $string['wikipediakeys'] = '<u>Collected Wikipedia keys</u>';
 $string['wikipediakeyscheck'] = 'Wikipedia entries check';
-
-
